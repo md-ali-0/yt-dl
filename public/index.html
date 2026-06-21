@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Video Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-cloud-arrow-down"></i> Video Downloader</h1>
+            <p>Download from YouTube, Facebook, Twitter and more.</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-wrapper">
+                <i class="fa-solid fa-link"></i>
+                <input type="text" id="url-input" placeholder="Paste video or playlist URL here...">
+            </div>
+            <button id="fetch-btn" class="btn primary-btn">Fetch Info <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <!-- History Section -->
+        <div id="history-section" class="hidden">
+            <div class="history-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Downloads</h2>
+                <button id="clear-history-btn" class="btn small-btn outline-btn">Clear</button>
+            </div>
+            <div class="history-list" id="history-container">
+                <!-- History items injected via JS -->
+            </div>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Fetching video details...</p>
+        </div>
+
+        <div id="error-message" class="hidden error"></div>
+
+        <div id="result-section" class="hidden">
+            <!-- Single Video Result -->
+            <div id="single-video-info" class="hidden">
+                <div class="video-card">
+                    <img id="video-thumbnail" src="" alt="Thumbnail">
+                    <div class="video-details">
+                        <h2 id="video-title">Video Title</h2>
+                        
+                        <div class="filter-container">
+                            <label for="format-filter">Filter Formats:</label>
+                            <select id="format-filter" class="format-select small-select">
+                                <option value="all">All Formats</option>
+                                <option value="mp4">MP4 Only</option>
+                                <option value="audio">Audio Only</option>
+                                <option value="video">Video Only</option>
+                            </select>
+                        </div>
+
+                        <div class="formats-list" id="formats-container">
+                            <!-- Formats injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playlist Result -->
+            <div id="playlist-info" class="hidden">
+                <div class="playlist-header">
+                    <div class="playlist-title-row">
+                        <h2><i class="fa-solid fa-list"></i> <span id="playlist-title">Playlist Title</span></h2>
+                        <p id="playlist-count">0 videos found</p>
+                    </div>
+                    
+                    <div class="batch-controls">
+                        <div class="batch-actions">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="select-all">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">Select All</span>
+                            </label>
+                            <span id="selected-count">0 selected</span>
+                        </div>
+                        
+                        <div class="batch-download-options">
+                            <select id="batch-format-select" class="format-select">
+                                <option value="bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best">MP4 (1080p)</option>
+                                <option value="bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best">MP4 (720p)</option>
+                                <option value="bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best">MP4 (480p)</option>
+                                <option value="bestvideo[height<=360][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best">MP4 (360p)</option>
+                                <option value="bestaudio">Audio (MP3 / M4A)</option>
+                            </select>
+                            <button id="batch-download-btn" class="btn primary-btn small-btn">
+                                <i class="fa-solid fa-download"></i> Download Selected
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="playlist-items" id="playlist-container">
+                    <!-- Playlist entries injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Queue Modal -->
+    <div id="queue-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2><i class="fa-solid fa-cloud-arrow-down"></i> Batch Download in Progress</h2>
+            <p id="queue-status">Preparing downloads...</p>
+            <div class="progress-bar-container">
+                <div id="queue-progress-bar" class="progress-bar"></div>
+            </div>
+            <p id="queue-details" class="text-small">Please don't close this window.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

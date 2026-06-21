@@ -1,0 +1,7 @@
+node_modules/
+.env
+.DS_Store
+public/*.mp4
+*.mp4
+
+.vercel
