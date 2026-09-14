@@ -5,3 +5,4 @@ public/*.mp4
 *.mp4
 
 .vercel
+.getaibd/

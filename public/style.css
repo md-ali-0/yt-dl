@@ -638,3 +638,78 @@ header p {
         display: none;
     }
 }
+/* Video metadata chips */
+.video-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.meta-chip {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+}
+
+/* Best-quality quick download button */
+.quick-download {
+    margin-bottom: 0.75rem;
+}
+
+/* Single download progress panel */
+.download-progress {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.progress-label {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+}
+
+.download-progress .progress-bar-container {
+    height: 18px;
+    margin-bottom: 0.4rem;
+}
+
+.download-progress .progress-bar {
+    font-size: 0.8rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    min-width: 2.4rem;
+}
+
+.progress-meta {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Thin per-item bar inside the queue modal */
+.progress-thin {
+    height: 6px;
+    margin-bottom: 0.5rem;
+}
+
+/* Playlist entry duration */
+.playlist-item-duration {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}

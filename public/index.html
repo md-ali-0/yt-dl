@@ -53,7 +53,22 @@
                     <img id="video-thumbnail" src="" alt="Thumbnail">
                     <div class="video-details">
                         <h2 id="video-title">Video Title</h2>
-                        
+                        <div class="video-meta" id="video-meta"></div>
+
+                        <div class="quick-download">
+                            <button id="download-best-btn" class="btn primary-btn small-btn">
+                                <i class="fa-solid fa-download"></i> Download Best Quality
+                            </button>
+                        </div>
+
+                        <div id="download-progress" class="hidden download-progress">
+                            <div class="progress-label" id="dl-label">Downloading...</div>
+                            <div class="progress-bar-container">
+                                <div id="dl-progress-bar" class="progress-bar"></div>
+                            </div>
+                            <div class="progress-meta" id="dl-meta"></div>
+                        </div>
+
                         <div class="filter-container">
                             <label for="format-filter">Filter Formats:</label>
                             <select id="format-filter" class="format-select small-select">
@@ -118,7 +133,11 @@
             <div class="progress-bar-container">
                 <div id="queue-progress-bar" class="progress-bar"></div>
             </div>
-            <p id="queue-details" class="text-small">Please don't close this window.</p>
+            <p id="queue-details" class="text-small">Waiting...</p>
+            <div class="progress-bar-container progress-thin">
+                <div id="queue-item-bar" class="progress-bar"></div>
+            </div>
+            <p id="queue-item-details" class="text-small"></p>
         </div>
     </div>
 
